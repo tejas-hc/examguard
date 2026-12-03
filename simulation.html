@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ExamGuard | Virtual Simulation</title>
+  <link rel="stylesheet" href="simulation.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon">🛡️</span>
+      <div>
+        <h2>ExamGuard</h2>
+        <small>Examination Integrity System</small>
+      </div>
+    </div>
+    <div class="system-status">
+      <span class="status-dot"></span>
+      SYSTEM ONLINE
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="page-heading">
+      <div>
+        <p class="eyebrow">MONITORING CENTER / SIMULATION</p>
+        <h1>Virtual Examination Simulation</h1>
+        <p>Monitor examination activity and demonstrate malpractice detection.</p>
+      </div>
+      <a href="index.html" class="back-btn">← Back to Home</a>
+    </section>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span>👨‍🎓</span>
+        <p>Students Monitored</p>
+        <h2 id="studentCount">40</h2>
+      </div>
+
+      <div class="stat-card">
+        <span>📹</span>
+        <p>Monitoring Status</p>
+        <h2 id="monitorStatus">Standby</h2>
+      </div>
+
+      <div class="stat-card">
+        <span>⚠️</span>
+        <p>Suspicious Activities</p>
+        <h2 id="alertCount">0</h2>
+      </div>
+
+      <div class="stat-card">
+        <span>🚨</span>
+        <p>Confirmed Cases</p>
+        <h2 id="confirmedCount">0</h2>
+      </div>
+    </section>
+
+    <section class="simulation-panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Examination Monitoring Room</h2>
+          <p>Virtual demonstration environment</p>
+        </div>
+        <span id="sessionBadge" class="badge">SESSION INACTIVE</span>
+      </div>
+
+      <div class="room-info">
+        <div>
+          <small>EXAMINATION</small>
+          <strong>University Final Examination</strong>
+        </div>
+        <div>
+          <small>EXAM HALL</small>
+          <strong>Hall No. 01</strong>
+        </div>
+        <div>
+          <small>INVIGILATOR</small>
+          <strong>Demo Invigilator</strong>
+        </div>
+      </div>
+
+      <div class="room-title">
+        <h3>Virtual Student Seating Arrangement</h3>
+        <span>40 Demo Seats</span>
+      </div>
+
+      <div class="student-grid" id="studentGrid"></div>
+
+      <div class="legend">
+        <span><i class="green"></i> Normal</span>
+        <span><i class="yellow"></i> Suspicious</span>
+        <span><i class="red"></i> Confirmed</span>
+      </div>
+
+      <div class="simulation-controls">
+        <button id="startBtn" class="start-btn">▶ Start Simulation</button>
+        <button id="stopBtn" class="stop-btn" disabled>■ Stop Simulation</button>
+      </div>
+    </section>
+
+    <section class="detection-panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Simulate Suspicious Activity</h2>
+          <p>Generate sample events for demonstration purposes.</p>
+        </div>
+      </div>
+
+      <div class="activity-controls">
+        <label for="studentSelect">Select Student</label>
+        <select id="studentSelect">
+          <option value="">Select a seat</option>
+        </select>
+
+        <label for="activitySelect">Select Activity</label>
+        <select id="activitySelect">
+          <option value="Unauthorized device detected">Unauthorized device detected</option>
+          <option value="Repeated suspicious movement">Repeated suspicious movement</option>
+          <option value="Possible communication with another student">Possible communication</option>
+          <option value="Suspicious object detected">Suspicious object detected</option>
+          <option value="Unauthorized material detected">Unauthorized material detected</option>
+        </select>
+
+        <button id="detectBtn" class="detect-btn">
+          ⚡ Generate Detection Alert
+        </button>
+      </div>
+      <p class="demo-note">Note: This is a simulated system. It does not use real cameras or AI detection.</p>
+    </section>
+
+    <section class="alerts-panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Detection Alert History</h2>
+          <p>Review and manage generated alerts.</p>
+        </div>
+        <span id="alertTotal">0 Alerts</span>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Student</th>
+              <th>Activity</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="alertTable">
+            <tr>
+              <td colspan="5" class="empty-state">
+                No suspicious activities detected yet.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      ExamGuard © 2026 | Virtual Demonstration System
+    </footer>
+
+  </main>
+
+  <script src="simulation.js"></script>
+</body>
+</html>
